@@ -29,7 +29,7 @@ Target environment from GrenadeWheel 1.11 is IRR 1.4.0.5 with UE4SS 4.0.0 on Win
 
 ## Install on Windows or Linux
 
-1. Close the game. Use an existing working UE4SS 4.0.0 installation with the shared UEHelpers module. The ZIP contains only EasySightCycle.
+1. Close the game. Choose one ZIP from [Releases](https://github.com/suptergit/incursion-red-river-easysightcycle/releases/latest). For a first install, use **-with-UE4SS.zip**. If UE4SS 4.0.0 and UEHelpers are already installed, use the smaller **mod-only ZIP** to preserve your loader settings.
 2. Extract the ZIP into the game directory containing Test_C. Check for `Test_C/Binaries/Win64/ue4ss/Mods/EasySightCycle/enabled.txt`. From source, copy the Test_C tree into the same location.
 3. Start with other input mods disabled. Open Settings → Gameplay → EasySightCycle. Follow [the checklist](TESTING.md).
 4. To uninstall, close the game and remove only the EasySightCycle directory. Back up settings.ini first if desired.
