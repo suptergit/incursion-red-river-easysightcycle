@@ -1,4 +1,4 @@
--- EasySightCycle 0.1.1 | suptergit | Implementation by Codex
+-- EasySightCycle 0.1.2 | suptergit | Implementation by Codex
 -- Minimal reflected-object doubles. This exercises the real frame callback.
 local function object(t)
     function t:IsValid() return true end
@@ -69,23 +69,20 @@ assert(w.point)
 frame(1)
 frame()
 assert(not w.point and w.idx==3)
+ads.alpha=0.5
+frame(-1)
+assert(not installed)
 ads.alpha=0
+w.idx=1
+frame(-1)
+frame(1)
+assert(not installed and w.idx==1 and w:GetCurrentSightComponent().MagnificationIndex==0)
+ads.alpha=0.8
+frame(-1)
+assert(not installed)
+ads.alpha=1
 frame()
 assert(installed)
-w.idx=1
-w.LocSightComponents[1].MagnificationIndex=2
-w.LocSightComponents[2].MagnificationIndex=0
-frame(-1)
-frame()
-assert(w.idx==2 and w:GetCurrentSightComponent().MagnificationIndex==0)
-frame(1)
-frame()
-frame()
-assert(w.idx==1 and w:GetCurrentSightComponent().MagnificationIndex==2)
-w.idx=3
-frame(-1)
-frame()
-assert(w.idx==3 and not w.point)
 pc.bShowMouseCursor=true
 frame()
 assert(not installed)
@@ -97,6 +94,9 @@ frame()
 frame(1)
 frame()
 assert(installed and w.idx==2)
+ads.alpha=0
+frame()
+assert(not installed and w:GetCurrentSightComponent().MagnificationIndex==1)
 mapping.Key.KeyName.ToString=function() return "KeyboardTest" end
 mapping.Modifiers={}
 w.idx=3

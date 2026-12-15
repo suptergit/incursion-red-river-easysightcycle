@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.2 — 2026-12-15
+
+Limit cycling to full ADS. Release input and cancel pending steps when leaving ADS. Keep digital scroll handling from 0.1.1.
+
 ## 0.1.1 — 2026-12-15
 
 Use mapped direction for digital scroll events even when the analog sample is zero. Switch optics only outside ADS and preserve native levels. Added runtime regression tests.

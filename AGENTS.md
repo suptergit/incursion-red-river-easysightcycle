@@ -15,4 +15,4 @@ The Steam directory is PROJECT QUARANTINE. Use a local UE4SS test installation. 
 
 ## 0.1.1 live evidence from 0.1.0
 
-UE4SS.log showed MouseScrollUp +1 and MouseScrollDown -1 followed by two input.lua:66 axis value unavailable failures. Digital events use the mapping sign even if GetInputAnalogKeyState returns zero. The SR-25 reported [4,8,16] and [1]. A level of zero in the hip list is an internal wildcard. Never pass it to the native setter. Verify ChangeSight outside ADS live.
+UE4SS.log showed MouseScrollUp +1 and MouseScrollDown -1 followed by two input.lua:66 axis value unavailable failures. Digital events use the mapping sign even if GetInputAnalogKeyState returns zero. The SR-25 reported [4,8,16] and [1]. Since 0.1.2, release the mapping and cancel pending steps whenever GetAimAlpha falls below 0.99.

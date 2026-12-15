@@ -1,4 +1,4 @@
--- EasySightCycle 0.1.1 | suptergit | Implementation by Codex
+-- EasySightCycle 0.1.2 | suptergit | Implementation by Codex
 local c=dofile(arg[1].."/cycle.lua")
 local function check(sights,expected,point)
     local list=assert(c.build(sights,point))

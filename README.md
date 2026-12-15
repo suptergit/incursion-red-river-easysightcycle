@@ -1,10 +1,10 @@
 # EasySightCycle for Incursion Red River
 
-**0.1.1 · UE4SS Lua · Experimental**
+**0.1.2 · UE4SS Lua · Experimental**
 
 Cycle through optics, magnification levels and point shooting using the existing zoom controls.
 
-Outside ADS, zoom controls move one optic at a time without setting magnification or entering point shooting. Manual point mode leaves native input active outside ADS. During aim transitions, new steps are ignored.
+EasySightCycle captures zoom input only while fully aiming down sights. Leaving ADS releases the temporary input mapping and cancels pending steps. Outside ADS, native controls remain active.
 
 **Example going out in ADS**
 8× → 4× → 1× | 4× → 1× | Red dot | Point shooting
@@ -29,7 +29,7 @@ Target environment from GrenadeWheel 1.11 is IRR 1.4.0.5 with UE4SS 4.0.0 on Win
 | Enable EasySightCycle | On | Release the temporary mapping when off and disable subordinate controls |
 | Include Point Shooting | On | Append point shooting when a local point component exists |
 | Reverse Cycle Direction | Off | Swap the two directions |
-| Keep Original Keybindings | On | Leave manual cycle and point actions alone. Off attempts to consume their keys during supported gameplay |
+| Keep Original Keybindings | On | Leave manual cycle and point actions alone. Off attempts to consume their keys during ADS |
 | Debug Logging | Off | Write diagnostics to ue4ss/UE4SS.log |
 
 Changes are read live. The mod saves choices beside enabled.txt in settings.ini. To enable diagnostics before launch, copy Scripts/defaults.ini there and set `debug=on`. The English switches use the native GrenadeWheel layout in place of square checkboxes.
@@ -37,7 +37,7 @@ Changes are read live. The mod saves choices beside enabled.txt in settings.ini.
 ## Limitations and fallback
 
 * The adapter assumes the local component array follows the native order, indices are zero-based, positive input zooms in and ChangeSight advances one position. Returning to a previous sight may visibly pass through intermediate sights. The requested sequence itself never wraps.
-* The temporary context follows current Enhanced Input keys when entering either stable aiming state. Only simple keys and axes with optional Negate modifiers are intended. Complex triggers, shared bindings, menus without a cursor and remapping mid-ADS need live checks. A failed operation can lose the current input or leave an intermediate sight selected. Change aiming mode to retry.
+* The temporary context follows current Enhanced Input keys when entering ADS. Only simple keys and axes with optional Negate modifiers are intended. Complex triggers, shared bindings, menus without a cursor and remapping mid-ADS need live checks. A failed operation can lose the current input or leave an intermediate sight selected. Change aiming mode to retry.
 * Empty or invalid sight lists fall back to native input. An empty level array with a positive measured magnification is treated as fixed. There is no verified continuous-zoom detector. Disable the mod for continuous optics. Iron sights, red dots and holographic sights require a readable component. Magnifier mode changes are read on the next request. Automatic magnifier toggling is unavailable.
 * Manual changes are read before the next request. Avoid manual switches during a pending transition. If point shooting is excluded and entered manually, input falls back to native behavior.
 * GrenadeWheel also inserts settings and temporarily consumes wheel input at priority 100000. EasySightCycle uses 90000. [Likho’s Point and Shoot](https://www.nexusmods.com/incursionredriver/mods/268) may compete for point state. Neither combination is verified.

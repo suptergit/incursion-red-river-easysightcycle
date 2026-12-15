@@ -1,17 +1,17 @@
--- EasySightCycle 0.1.1 | suptergit | Implementation by Codex
+-- EasySightCycle 0.1.2 | suptergit | Implementation by Codex
 -- Levels are ascending in the SDK array. Point uses sight 0.
 local M = {}
-function M.build(sights, point, hip)
+function M.build(sights, point)
     local list = {}
     for i,levels in ipairs(sights) do
         if #levels == 0 then return nil end
         for j=#levels,1,-1 do
             if not (levels[j]>0) or (j>1 and levels[j]<=levels[j-1]) then return nil end
-            if not hip or j==1 then list[#list+1]={i,hip and 0 or j} end
+            list[#list+1]={i,j}
         end
     end
     if #list==0 then return nil end
-    if point and not hip then list[#list+1]={0,0} end
+    if point then list[#list+1]={0,0} end
     return list
 end
 
