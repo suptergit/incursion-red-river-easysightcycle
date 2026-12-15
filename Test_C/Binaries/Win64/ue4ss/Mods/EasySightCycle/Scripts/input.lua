@@ -1,4 +1,4 @@
--- EasySightCycle 0.1.0 | suptergit | Implementation by Codex
+-- EasySightCycle 0.1.1 | suptergit | Implementation by Codex
 -- Temporary Enhanced Input context, following GrenadeWheel's capture pattern.
 return function(obj,cdo,log)
     local active
@@ -49,6 +49,9 @@ return function(obj,cdo,log)
             a.bConsumesActionAndAxisMappings=true
             a.TriggerEventsThatConsumeLegacyKeys=1
             k.fkey={KeyName=FName(k.key)}
+            -- Digital scroll impulses may already read zero on the game thread.
+            k.pulse=k.key=="MouseScrollUp" or k.key=="MouseScrollDown"
+            k.analog=not k.pulse and cdo("/Script/Engine.KismetInputLibrary"):Key_IsAnalog(k.fkey)
             context:MapKey(a,k.fkey)
             k.action=a
             k.time=0
@@ -61,7 +64,8 @@ return function(obj,cdo,log)
         local dir
         for _,k in ipairs(active.keys) do
             local t=instances:Contains(k.action) and instances:Find(k.action):get().LastTriggeredWorldTime or 0
-            local v=pc:GetInputAnalogKeyState(k.fkey)*k.factor
+            local raw=not k.pulse and pc:GetInputAnalogKeyState(k.fkey) or 0
+            local v=(k.analog and raw or 1)*k.factor
             if t>0 and t~=k.time and k.factor~=0 and not k.down then
                 assert(v~=0,"axis value unavailable")
                 local d=v>0 and -1 or 1
@@ -69,7 +73,7 @@ return function(obj,cdo,log)
                 dir=d
             end
             k.time=t
-            k.down=v~=0 and not (k.key:find("Scroll",1,true) or k.key:find("Wheel",1,true))
+            k.down=raw~=0
         end
         return dir
     end

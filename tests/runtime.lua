@@ -1,4 +1,4 @@
--- EasySightCycle 0.1.0 | suptergit | Implementation by Codex
+-- EasySightCycle 0.1.1 | suptergit | Implementation by Codex
 -- Minimal reflected-object doubles. This exercises the real frame callback.
 local function object(t)
     function t:IsValid() return true end
@@ -28,11 +28,12 @@ local mapping={Key={KeyName={ToString=function() return "KeyboardTest" end}},Mod
 local pc=object{PlayerInput={EnhancedActionMappings={mapping},ActionInstanceData=instances}}
 function pc:K2_GetPawn() return pawn end
 function pc:GetViewTarget() return pawn end
-function pc:GetInputAnalogKeyState() return value end
+function pc:GetInputAnalogKeyState() return key=="KeyboardTest" and value or 0 end
+function gameAnalog(_,k) return k.KeyName=="KeyboardTest" end
 local sub=object{}
 function sub:AddMappingContext() installed=true end
 function sub:RemoveMappingContext() installed=false end
-local game={GetTimeSeconds=function() return clock end,IsGamePaused=function() return false end,
+local game={Key_IsAnalog=gameAnalog,GetTimeSeconds=function() return clock end,IsGamePaused=function() return false end,
     GetLocalPlayerSubSystemFromPlayerController=function() return sub end}
 function StaticFindObject() return {GetCDO=function() return game end} end
 function StaticConstructObject()
@@ -70,7 +71,35 @@ frame()
 assert(not w.point and w.idx==3)
 ads.alpha=0
 frame()
+assert(installed)
+w.idx=1
+w.LocSightComponents[1].MagnificationIndex=2
+w.LocSightComponents[2].MagnificationIndex=0
+frame(-1)
+frame()
+assert(w.idx==2 and w:GetCurrentSightComponent().MagnificationIndex==0)
+frame(1)
+frame()
+frame()
+assert(w.idx==1 and w:GetCurrentSightComponent().MagnificationIndex==2)
+w.idx=3
+frame(-1)
+frame()
+assert(w.idx==3 and not w.point)
+pc.bShowMouseCursor=true
+frame()
 assert(not installed)
+pc.bShowMouseCursor=false
+mapping.Key.KeyName.ToString=function() return "MouseScrollDown" end
+mapping.Modifiers={object{bX=true,GetClass=function() return {GetFName=function() return {ToString=function() return "InputModifierNegate" end} end} end}}
+w.idx=1
+frame()
+frame(1)
+frame()
+assert(installed and w.idx==2)
+mapping.Key.KeyName.ToString=function() return "KeyboardTest" end
+mapping.Modifiers={}
+w.idx=3
 ads.alpha=1
 frame()
 assert(installed)

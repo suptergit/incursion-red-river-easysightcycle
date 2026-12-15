@@ -1,4 +1,4 @@
--- EasySightCycle 0.1.0 | suptergit | Implementation by Codex
+-- EasySightCycle 0.1.1 | suptergit | Implementation by Codex
 local dir=assert(debug.getinfo(1,"S").source:match("^@(.*[/\\])"))
 local obj,cdo=dofile(dir.."helpers.lua")
 local cfg=dofile(dir.."gameplay_settings.lua")
@@ -12,6 +12,7 @@ local function log(...)
 end
 local bind,read,release=dofile(dir.."input.lua")(obj,cdo,log)
 local pc,ads,game,weapon,session,pending,previous
+local lastHip
 local retry,blocked=0,false
 local function reset()
     release()
@@ -22,7 +23,7 @@ local function same(a,b)
 end
 
 -- Read the live local array. Never assign weapon indices or ADS flags.
-local function snapshot(w,point)
+local function snapshot(w,point,hip)
     local refs=w.LocSightComponents
     local current=w:GetCurrentSightComponent()
     local levels,ids={},{}
@@ -47,20 +48,20 @@ local function snapshot(w,point)
     end
     if w:IsPointSightActive() then i,j=0,0 end
     assert(i and (i~=0 or point),"untracked sight")
-    return assert(cycle.build(levels,point),"unsupported levels"),i,j,component,table.concat(ids," ")
+    return assert(cycle.build(levels,point,hip),"unsupported levels"),i,j,component,table.concat(ids," ")
 end
 
 -- Wait for each native operation to be observed before issuing another.
 local function advance(w,now)
     local p=pending
-    local list,i,j,s,id=snapshot(w,session.point)
+    local list,i,j,s,id=snapshot(w,session.point,session.hip)
     assert(id==session.id,"attachment changed")
     if p.wait then
         assert(now<p.deadline,"native transition timed out")
         if now<p.ready or i~=p.wait or (p.level and j~=p.level) then return end
         p.wait,p.level=nil,nil
     end
-    if i==p[1] and j==p[2] then
+    if i==p[1] and (session.hip or j==p[2]) then
         log("confirmed",i,j,"point",i==0)
         pending=nil
         return
@@ -102,35 +103,41 @@ local function update()
         end
         if not ads then retry=60 log("ADS unavailable") return end
     end
-    if ads:GetAimAlpha()<0.99 then
-        if not pending then blocked=false return reset() end
-        if ads:GetAimAlpha()<=0 then return reset() end
-        if game:GetTimeSeconds(pc)>=pending.deadline then error("ADS transition timeout") end
-        read(pc)
+    local alpha=ads:GetAimAlpha()
+    if alpha>0.01 and alpha<0.99 then
+        if session then read(pc) end
+        if pending and game:GetTimeSeconds(pc)>=pending.deadline then error("ADS transition timeout") end
         return
+    end
+    local hip=alpha<=0.01
+    if hip~=lastHip then
+        lastHip,blocked=hip,false
+        log("mode",hip and "optics only" or "ADS")
+        reset()
     end
     if blocked then return end
     local now=game:GetTimeSeconds(pc)
-    local point=cfg.on(2) and obj(w.LocPointSightComponent)~=nil
+    local point=not hip and cfg.on(2) and obj(w.LocPointSightComponent)~=nil
+    if not point and w:IsPointSightActive() then return reset() end
     if session and (session.keep~=cfg.on(4) or session.point~=point) then return reset() end
     if not session then
-        local list,i,j,s,id=snapshot(w,point)
+        local list,i,j,s,id=snapshot(w,point,hip)
         local labels={}
         for _,v in ipairs(list) do labels[#labels+1]=v[1].."/"..v[2] end
         log("sights",id,"order",table.concat(labels," "), "active",i,j)
         bind(pc,cfg.on(4))
-        session={keep=cfg.on(4),point=point,id=id}
+        session={hip=hip,keep=cfg.on(4),point=point,id=id}
         return
     end
     local delta=read(pc)
     if pending then return advance(w,now) end
     if not delta and not cfg.on(5) then return end
-    local list,i,j,s,id=snapshot(w,point)
+    local list,i,j,s,id=snapshot(w,point,hip)
     if id~=session.id then log("configuration changed") return reset() end
     local state=i.."/"..j
     if state~=previous then log("sync",previous,"->",state,"point",i==0) previous=state end
     if not delta then return end
-    local target,why=cycle.step(list,i,j,delta,true,cfg.on(3))
+    local target,why=cycle.step(list,i,hip and 0 or j,delta,true,cfg.on(3))
     log("IA_SwitchMagnificationLevel",delta,state,why)
     if not target then return end
     log("requested",target[1],target[2])

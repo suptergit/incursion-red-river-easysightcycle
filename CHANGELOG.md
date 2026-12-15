@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.1 — 2026-12-15
+
+Use mapped direction for digital scroll events even when the analog sample is zero. Switch optics only outside ADS and preserve native levels. Added runtime regression tests.
+
 ## 0.1.0 — 2026-12-15
 
 Initial local prototype. Adds reversible discrete states, a temporary Enhanced Input context, native ADS requests with confirmation and timeout, persistent Gameplay switches, diagnostics, Lua tests and mod-only packaging. Live verification pending.
