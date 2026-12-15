@@ -1,4 +1,4 @@
--- EasySightCycle 0.1.3 | suptergit | Implementation by Codex
+-- EasySightCycle 0.1.4 | suptergit | Implementation by Codex
 -- Minimal reflected-object doubles. This exercises the real frame callback.
 local function object(t)
     function t:IsValid() return true end
@@ -112,4 +112,22 @@ ads.stuck=true
 frame(1)
 for _=1,8 do frame() end
 assert(not installed)
+-- A manual action wins even if its key is also mapped to zoom.
+local function manual(name)
+    return {Key=mapping.Key,Action=object{GetFName=function() return {ToString=function() return name end} end}}
+end
+for _,name in ipairs({"IA_CycleSights","IA_PointSight"}) do
+    ads.alpha=0
+    frame()
+    pc.PlayerInput.EnhancedActionMappings={mapping,manual(name)}
+    ads.alpha=1
+    frame()
+    assert(not installed,"shared key captured")
+    ads.alpha=0
+    frame()
+    pc.PlayerInput.EnhancedActionMappings={mapping}
+    ads.alpha=1
+    frame()
+    assert(installed)
+end
 print("Mock runtime tests passed")

@@ -4,7 +4,7 @@
 
 **Contributors** · [suptergit](https://github.com/suptergit) · [Codex](#contributors)
 
-**0.1.3 · UE4SS Lua · Experimental**
+**0.1.4 · UE4SS Lua · Experimental**
 
 Cycle through optics, magnification levels and point shooting using the existing zoom controls.
 
@@ -25,13 +25,13 @@ The same range in three views, shown in zoom-out order. Select an image to open 
 
 ## Test status
 
-Target environment from GrenadeWheel 1.11 is IRR 1.4.0.5 with UE4SS 4.0.0 on Windows or Linux via Proton. Lua tests pass against simulated objects only. The project owner tested 0.1.1 in game. Live verification of 0.1.3 and compatibility with other mods remain pending.
+Target environment from GrenadeWheel 1.11 is IRR 1.4.0.5 with UE4SS 4.0.0 on Windows or Linux via Proton. Lua tests pass against simulated objects only. The project owner tested 0.1.1 in game. Live verification of 0.1.4 and compatibility with other mods remain pending.
 
 ## Install on Windows or Linux
 
 1. Close the game. Use an existing working UE4SS 4.0.0 installation with the shared UEHelpers module. The ZIP contains only EasySightCycle.
 2. Extract the ZIP into the game directory containing Test_C. Check for `Test_C/Binaries/Win64/ue4ss/Mods/EasySightCycle/enabled.txt`. From source, copy the Test_C tree into the same location.
-3. Start with other input mods disabled. Open Settings → Gameplay → EasySightCycle. Enable Debug Logging for the first test. Follow [the checklist](TESTING.md).
+3. Start with other input mods disabled. Open Settings → Gameplay → EasySightCycle. Follow [the checklist](TESTING.md).
 4. To uninstall, close the game and remove only the EasySightCycle directory. Back up settings.ini first if desired.
 
 ## Gameplay settings
@@ -41,10 +41,8 @@ Target environment from GrenadeWheel 1.11 is IRR 1.4.0.5 with UE4SS 4.0.0 on Win
 | Enable EasySightCycle | On | Release the temporary mapping when off and disable subordinate controls |
 | Include Point Shooting | On | Append point shooting when a local point component exists |
 | Reverse Cycle Direction | Off | Swap the two directions |
-| Keep Original Keybindings | On | Leave manual cycle and point actions alone. Off attempts to consume their keys during ADS |
-| Debug Logging | Off | Write diagnostics to ue4ss/UE4SS.log |
 
-Changes are read live. The mod saves choices beside enabled.txt in settings.ini. To enable diagnostics before launch, copy Scripts/defaults.ini there and set `debug=on`. The English switches use the native GrenadeWheel layout in place of square checkboxes.
+Changes apply immediately and are saved in settings.ini beside enabled.txt. The original Cycle Sights and Point Shooting bindings always remain available. Shared keys are left to the game.
 
 ## Limitations and fallback
 

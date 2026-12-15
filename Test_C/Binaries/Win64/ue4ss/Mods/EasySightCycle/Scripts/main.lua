@@ -1,21 +1,15 @@
--- EasySightCycle 0.1.3 | suptergit | Implementation by Codex
+-- EasySightCycle 0.1.4 | suptergit | Implementation by Codex
 local dir=assert(debug.getinfo(1,"S").source:match("^@(.*[/\\])"))
 local obj,cdo=dofile(dir.."helpers.lua")
 local cfg=dofile(dir.."gameplay_settings.lua")
 local cycle=dofile(dir.."cycle.lua")
 local UE=require("UEHelpers")
-local function log(...)
-    if not cfg.on(5) then return end
-    local parts={}
-    for i=1,select("#",...) do parts[i]=tostring(select(i,...)) end
-    print("[EasySightCycle] "..table.concat(parts," ").."\n")
-end
-local bind,read,release=dofile(dir.."input.lua")(obj,cdo,log)
-local pc,ads,game,weapon,session,pending,previous
+local bind,read,release=dofile(dir.."input.lua")(obj,cdo)
+local pc,ads,game,weapon,session,pending
 local retry,blocked=0,false
 local function reset()
     release()
-    session,pending,previous=nil,nil,nil
+    session,pending=nil,nil
 end
 local function same(a,b)
     return obj(a) and obj(b) and a:GetAddress()==b:GetAddress()
@@ -61,7 +55,6 @@ local function advance(w,now)
         p.wait,p.level=nil,nil
     end
     if i==p[1] and j==p[2] then
-        log("confirmed",i,j,"point",i==0)
         pending=nil
         return
     end
@@ -70,7 +63,6 @@ local function advance(w,now)
     p.deadline,p.ready=now+1.5,now+0.18
     if i==0 or p[1]==0 then
         p.wait=i==0 and p.last or 0
-        log("toggle point",p.wait==0)
         ads:TriggerPointSight()
     elseif i~=p[1] then
         p.wait=i%p.last+1
@@ -96,11 +88,10 @@ local function update()
     if not same(weapon,w) or not obj(ads) or not same(ads.WeaponComponent,w) then
         reset()
         weapon,ads,blocked=w,nil,false
-        log("weapon",w:GetFullName())
         for _,candidate in ipairs(FindAllOf("FirstPersonWeaponADS") or {}) do
             if same(candidate.WeaponComponent,w) then ads=candidate break end
         end
-        if not ads then retry=60 log("ADS unavailable") return end
+        if not ads then retry=60 return end
     end
     local alpha=ads:GetAimAlpha()
     if alpha<0.99 then
@@ -111,37 +102,28 @@ local function update()
     local now=game:GetTimeSeconds(pc)
     local point=cfg.on(2) and obj(w.LocPointSightComponent)~=nil
     if not point and w:IsPointSightActive() then return reset() end
-    if session and (session.keep~=cfg.on(4) or session.point~=point) then return reset() end
+    if session and session.point~=point then return reset() end
     if not session then
-        local list,i,j,s,id=snapshot(w,point)
-        local labels={}
-        for _,v in ipairs(list) do labels[#labels+1]=v[1].."/"..v[2] end
-        log("sights",id,"order",table.concat(labels," "), "active",i,j)
-        bind(pc,cfg.on(4))
-        session={keep=cfg.on(4),point=point,id=id}
+        local _,_,_,_,id=snapshot(w,point)
+        bind(pc)
+        session={point=point,id=id}
         return
     end
     local delta=read(pc)
     if pending then return advance(w,now) end
-    if not delta and not cfg.on(5) then return end
-    local list,i,j,s,id=snapshot(w,point)
-    if id~=session.id then log("configuration changed") return reset() end
-    local state=i.."/"..j
-    if state~=previous then log("sync",previous,"->",state,"point",i==0) previous=state end
     if not delta then return end
-    local target,why=cycle.step(list,i,j,delta,true,cfg.on(3))
-    log("IA_SwitchMagnificationLevel",delta,state,why)
+    local list,i,j,s,id=snapshot(w,point)
+    if id~=session.id then return reset() end
+    local target=cycle.step(list,i,j,delta,true,cfg.on(3))
     if not target then return end
-    log("requested",target[1],target[2])
     pending={target[1],target[2],last=#w.LocSightComponents,left=#w.LocSightComponents+2}
     advance(w,now)
 end
 
 cfg.install(obj,cdo)
 LoopInGameThreadAfterFrames(1,function()
-    local ok,err=pcall(update)
+    local ok=pcall(update)
     if not ok then
-        log("native fallback",err)
         blocked=true
         pcall(reset)
     end

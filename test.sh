@@ -1,5 +1,5 @@
 #!/bin/sh
-# EasySightCycle 0.1.3 | suptergit | Implementation by Codex
+# EasySightCycle 0.1.4 | suptergit | Implementation by Codex
 set -eu
 cd "$(dirname "$0")"
 s=Test_C/Binaries/Win64/ue4ss/Mods/EasySightCycle/Scripts

@@ -1,16 +1,13 @@
--- EasySightCycle 0.1.3 | suptergit | Implementation by Codex
+-- EasySightCycle 0.1.4 | suptergit | Implementation by Codex
 local dir = assert(debug.getinfo(1,"S").source:match("^@(.*[/\\])"))
 local path = dir .. "../settings.ini"
 local settings, choices, options = {}, {}, {}
-local keys = {"enabled","point","reverse","keep","debug"}
-local labels = {"Enable EasySightCycle","Include Point Shooting","Reverse Cycle Direction",
-                "Keep Original Keybindings","Debug Logging"}
+local keys = {"enabled","point","reverse"}
+local labels = {"Enable EasySightCycle","Include Point Shooting","Reverse Cycle Direction"}
 local descriptions = {
     "Cycle through optics, magnification levels and point shooting using the existing zoom controls while aiming. Turn off to restore normal controls.",
     "Zoom out past the last optic to enter point shooting. Turn off to stop at the last optic.",
     "Swap the directions of zoom in and zoom out while aiming.",
-    "Keep the separate Cycle Sights and Point Shooting controls available while aiming.",
-    "Write detected inputs and sight changes to UE4SS.log for troubleshooting.",
 }
 local stringsEN = {sectionLabel="EasySightCycle",on="On",off="Off"}
 for i,key in ipairs(keys) do
@@ -45,7 +42,6 @@ function settings.install(asObject, defaultObject)
     local recordsByPanel, panels = {}, {}
     local initialized
     local library
-    local lastError
 
     -- A rebuilt switcher can retain CurrentIndex while losing both highlights.
     -- SetSwitcherIndex alone can then be a no-op. Repair the visible buttons too.
@@ -288,13 +284,11 @@ function settings.install(asObject, defaultObject)
             end
         end
         if dirty and retrySave <= 0 then
-            local ok, err = saveChoices()
+            local ok = saveChoices()
             if ok then
                 dirty = false
             else
                 retrySave = 50
-                if err ~= lastError then print("[EasySightCycle] Failed to save settings: "..tostring(err).."\n") end
-                lastError = err
             end
         end
         retrySave = math.max(0, retrySave - 1)
@@ -304,11 +298,7 @@ function settings.install(asObject, defaultObject)
     end
 
     LoopInGameThreadWithDelay(80, function()
-        local ok, err = xpcall(update, debug.traceback)
-        if settings.on(5) and not ok and err ~= lastError then
-            lastError = err
-            print("[EasySightCycle] Gameplay settings unavailable: " .. tostring(err) .. "\n")
-        end
+        pcall(update)
     end)
 end
 

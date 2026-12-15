@@ -1,4 +1,4 @@
--- EasySightCycle 0.1.3 | suptergit | Implementation by Codex
+-- EasySightCycle 0.1.4 | suptergit | Implementation by Codex
 local function asObject(value)
     local kind = type(value)
     if kind ~= "userdata" and kind ~= "table" then return nil end

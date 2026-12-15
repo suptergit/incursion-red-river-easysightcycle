@@ -1,6 +1,6 @@
--- EasySightCycle 0.1.3 | suptergit | Implementation by Codex
+-- EasySightCycle 0.1.4 | suptergit | Implementation by Codex
 -- Temporary Enhanced Input context, following GrenadeWheel's capture pattern.
-return function(obj,cdo,log)
+return function(obj,cdo)
     local active
     local options={bIgnoreAllPressedKeysUntilRelease=true,bForceImmediately=true,bNotifyUserSettings=false}
     local function release()
@@ -20,25 +20,28 @@ return function(obj,cdo,log)
         return factor
     end
 
-    local function bind(pc,keep)
+    local function bind(pc)
         local maps=pc.PlayerInput.EnhancedActionMappings
         local keys,seen={},{}
-        local found=false
+        local reserved={}
         for i=1,#maps do
             local map=maps[i]
             local a=obj(map.Action)
             local name=a and a:GetFName():ToString()
-            local zoom=name=="IA_SwitchMagnificationLevel"
-            if zoom or (not keep and (name=="IA_CycleSights" or name=="IA_PointSight")) then
+            if name=="IA_CycleSights" or name=="IA_PointSight" then
+                reserved[map.Key.KeyName:ToString()]=true
+            elseif name=="IA_SwitchMagnificationLevel" then
                 local key=map.Key.KeyName:ToString()
                 assert(key~="None" and not seen[key] and #map.Triggers==0,"ambiguous or triggered mapping")
                 seen[key]=true
-                found=found or zoom
-                keys[#keys+1]={key=key, factor=zoom and sign(map.Modifiers)*sign(a.Modifiers) or 0}
-                log(name,key,keys[#keys].factor)
+                keys[#keys+1]={key=key, factor=sign(map.Modifiers)*sign(a.Modifiers)}
             end
         end
-        assert(found,"zoom mapping absent")
+        -- Never consume a shared key used by a manual action.
+        for i=#keys,1,-1 do
+            if reserved[keys[i].key] then table.remove(keys,i) end
+        end
+        assert(#keys>0,"no independent zoom mapping")
         local sub=assert(obj(cdo("/Script/Engine.SubsystemBlueprintLibrary"):GetLocalPlayerSubSystemFromPlayerController(
             pc,StaticFindObject("/Script/EnhancedInput.EnhancedInputLocalPlayerSubsystem"))))
         local context=StaticConstructObject(StaticFindObject("/Script/EnhancedInput.InputMappingContext"),sub)
@@ -66,7 +69,7 @@ return function(obj,cdo,log)
             local t=instances:Contains(k.action) and instances:Find(k.action):get().LastTriggeredWorldTime or 0
             local raw=not k.pulse and pc:GetInputAnalogKeyState(k.fkey) or 0
             local v=(k.analog and raw or 1)*k.factor
-            if t>0 and t~=k.time and k.factor~=0 and not k.down then
+            if t>0 and t~=k.time and not k.down then
                 assert(v~=0,"axis value unavailable")
                 local d=v>0 and -1 or 1
                 assert(not dir or dir==d,"conflicting zoom keys")

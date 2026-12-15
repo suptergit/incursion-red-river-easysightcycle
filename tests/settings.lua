@@ -1,4 +1,4 @@
--- EasySightCycle 0.1.3 | suptergit | Implementation by Codex
+-- EasySightCycle 0.1.4 | suptergit | Implementation by Codex
 -- Run against an isolated copy of the settings module and defaults.
 local dir=arg[1].."/Scripts/"
 local tick
@@ -54,7 +54,11 @@ local function loadSettings()
     tick()
     return cfg
 end
+local legacy=assert(io.open(arg[1].."/settings.ini","w"))
+legacy:write("keep=off\ndebug=on\n")
+legacy:close()
 local cfg=loadSettings()
+assert(#a.rows==3 and #b.rows==3,"expected three settings")
 local function check(p,n,i)
     local sw=p.rows[n].W_IRR_Setting_Switcher
     assert(sw.index==i and sw.buttons[i+1].bIsSelected and not sw.buttons[2-i].bIsSelected,"selection "..n)
@@ -123,9 +127,12 @@ tick()
 assert(not a.rows[2].enabled and not cfg.on(1))
 a,b=panel(),panel()
 cfg=loadSettings()
-assert(not cfg.on(1) and not cfg.on(2) and cfg.on(3) and cfg.on(4) and not cfg.on(5))
+assert(not cfg.on(1) and not cfg.on(2) and cfg.on(3))
 click(a,1,0)
 tick()
 check(a,2,1)
 check(a,3,0)
+local saved=assert(io.open(arg[1].."/settings.ini"))
+assert(saved:read("*a"):gsub("\r","")=="enabled=on\npoint=off\nreverse=on\n")
+saved:close()
 print("Settings persistence, selection and hover tests passed")
