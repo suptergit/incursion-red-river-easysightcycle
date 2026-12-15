@@ -4,7 +4,7 @@
 
 **Contributors** · [suptergit](https://github.com/suptergit) · [Codex](#contributors)
 
-**0.1.2 · UE4SS Lua · Experimental**
+**0.1.3 · UE4SS Lua · Experimental**
 
 Cycle through optics, magnification levels and point shooting using the existing zoom controls.
 
@@ -25,7 +25,7 @@ The same range in three views, shown in zoom-out order. Select an image to open 
 
 ## Test status
 
-Target environment from GrenadeWheel 1.11 is IRR 1.4.0.5 with UE4SS 4.0.0 on Windows or Linux via Proton. Lua tests pass against simulated objects only. The project owner tested 0.1.1 in game. Live verification of 0.1.2 and compatibility with other mods remain pending.
+Target environment from GrenadeWheel 1.11 is IRR 1.4.0.5 with UE4SS 4.0.0 on Windows or Linux via Proton. Lua tests pass against simulated objects only. The project owner tested 0.1.1 in game. Live verification of 0.1.3 and compatibility with other mods remain pending.
 
 ## Install on Windows or Linux
 

@@ -1,4 +1,4 @@
--- EasySightCycle 0.1.2 | suptergit | Implementation by Codex
+-- EasySightCycle 0.1.3 | suptergit | Implementation by Codex
 local dir=assert(debug.getinfo(1,"S").source:match("^@(.*[/\\])"))
 local obj,cdo=dofile(dir.."helpers.lua")
 local cfg=dofile(dir.."gameplay_settings.lua")

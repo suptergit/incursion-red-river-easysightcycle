@@ -1,4 +1,4 @@
--- EasySightCycle 0.1.2 | suptergit | Implementation by Codex
+-- EasySightCycle 0.1.3 | suptergit | Implementation by Codex
 -- Minimal reflected-object doubles. This exercises the real frame callback.
 local function object(t)
     function t:IsValid() return true end

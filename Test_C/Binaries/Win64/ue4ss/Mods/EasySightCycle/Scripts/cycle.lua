@@ -1,4 +1,4 @@
--- EasySightCycle 0.1.2 | suptergit | Implementation by Codex
+-- EasySightCycle 0.1.3 | suptergit | Implementation by Codex
 -- Levels are ascending in the SDK array. Point uses sight 0.
 local M = {}
 function M.build(sights, point)

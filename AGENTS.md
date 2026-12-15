@@ -16,3 +16,7 @@ The Steam directory is PROJECT QUARANTINE. Use a local UE4SS test installation. 
 ## 0.1.1 live evidence from 0.1.0
 
 UE4SS.log showed MouseScrollUp +1 and MouseScrollDown -1 followed by two input.lua:66 axis value unavailable failures. Digital events use the mapping sign even if GetInputAnalogKeyState returns zero. The SR-25 reported [4,8,16] and [1]. Since 0.1.2, release the mapping and cancel pending steps whenever GetAimAlpha falls below 0.99.
+
+## 0.1.3 settings
+
+The reported blank selections occurred with all five INI keys present. The mock reproduces an active index with cleared button highlights. Live root cause is unconfirmed. IRRBaseSettingSwitcherWidget exposes GetSwitcherRefByIndex and IRRBaseButtonWidget exposes bIsSelected and SetIsSelected(bool,bool). WB_GameplaySettings_C.OnSettingBarHovered takes a bool and a bar. WB_SingleSettingBar_C inherits IRRBaseSettingBarWidget, whose SettingDescriptor provides OverrideTitle and DescriptionRichText. Run tests/settings.lua via test.sh so it only writes temporary settings.
