@@ -1,3 +1,5 @@
+![EasySightCycle banner](docs/images/EasySightCycle-Header.png)
+
 # EasySightCycle for Incursion Red River
 
 **0.1.2 · UE4SS Lua · Experimental**
@@ -10,6 +12,14 @@ EasySightCycle captures zoom input only while fully aiming down sights. Leaving 
 8× → 4× → 1× | 4× → 1× | Red dot | Point shooting
 
 While aiming down sights, going in retraces the same steps. Both ends stop. The mod reads the current component and level on each request. It uses native ADS and magnification calls. There is no custom camera or zoom calculation.
+
+## In-game screenshots
+
+The same range in three views, shown in zoom-out order. Select an image to open the full-resolution screenshot.
+
+| Magnified scope | Red dot | Point shooting |
+|:---:|:---:|:---:|
+| [![Targets seen through the magnified scope](docs/images/scope.png)](docs/images/scope.png) | [![Wide view through the red dot](docs/images/red-dot.png)](docs/images/red-dot.png) | [![Unobstructed range view in point shooting mode](docs/images/point-shooting.png)](docs/images/point-shooting.png) |
 
 ## Test status
 
