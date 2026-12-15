@@ -2,6 +2,8 @@
 
 # EasySightCycle for Incursion Red River
 
+**Contributors** · [suptergit](https://github.com/suptergit) · [Codex](#contributors)
+
 **0.1.2 · UE4SS Lua · Experimental**
 
 Cycle through optics, magnification levels and point shooting using the existing zoom controls.
