@@ -8,6 +8,6 @@ mkdir -p dist
 out=dist/Incursion-Red-River-EasySightCycle-0.1.2.zip
 tmp=$(mktemp -d)
 trap 'rmdir "$tmp"' EXIT
-zip -q "$tmp/mod.zip" "$mod/enabled.txt" "$mod/Scripts/"*.lua "$mod/Scripts/defaults.ini"
+zip -Xq "$tmp/mod.zip" "$mod/enabled.txt" "$mod/Scripts/"*.lua "$mod/Scripts/defaults.ini"
 unzip -tq "$tmp/mod.zip"
 mv "$tmp/mod.zip" "$out"

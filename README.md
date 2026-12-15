@@ -23,7 +23,7 @@ The same range in three views, shown in zoom-out order. Select an image to open 
 
 ## Test status
 
-Target environment from GrenadeWheel 1.11 is IRR 1.4.0.5 with UE4SS 4.0.0 on Windows or Linux via Proton. Lua tests pass against simulated objects only. No live game or mod compatibility test has been completed.
+Target environment from GrenadeWheel 1.11 is IRR 1.4.0.5 with UE4SS 4.0.0 on Windows or Linux via Proton. Lua tests pass against simulated objects only. The project owner tested 0.1.1 in game. Live verification of 0.1.2 and compatibility with other mods remain pending.
 
 ## Install on Windows or Linux
 
@@ -56,9 +56,13 @@ Changes are read live. The mod saves choices beside enabled.txt in settings.ini.
 
 Run `./test.sh` with Lua and luac, then `./package.sh` with zip and unzip. The archive under dist excludes user choices. See [engineering notes](AGENTS.md), [tests](TESTING.md), [changes](CHANGELOG.md) and [rights](LICENSE).
 
-## Credits
+## Contributors
 
-- suptergit · Project owner
-- Codex · Implementation and documentation
+- [suptergit](https://github.com/suptergit) · Project owner, feature design, in-game testing and screenshots
+- Codex · Implementation, automated tests and documentation
+
+See the [contribution guide](CONTRIBUTING.md) for development and release checks.
+
+## Acknowledgements
 - [GrenadeWheel](https://github.com/suptergit/incursion-red-river-grenadewheel) · Settings and input patterns
 - [UE4SS](https://github.com/UE4SS-RE/RE-UE4SS) · Runtime
