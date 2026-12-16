@@ -1,4 +1,4 @@
--- EasySightCycle 0.1.4 | suptergit | Implementation by Codex
+-- EasySightCycle 0.1.6 | suptergit | Implementation by Codex
 local dir=assert(debug.getinfo(1,"S").source:match("^@(.*[/\\])"))
 local obj,cdo=dofile(dir.."helpers.lua")
 local cfg=dofile(dir.."gameplay_settings.lua")
@@ -20,7 +20,7 @@ local function snapshot(w,point)
     local refs=w.LocSightComponents
     local current=w:GetCurrentSightComponent()
     local levels,ids={},{}
-    local i,j,component
+    local i,j,component,hybrid
     for n=1,#refs do
         local sight=assert(obj(refs[n]),"missing sight")
         local data=sight:GetSightData()
@@ -32,22 +32,38 @@ local function snapshot(w,point)
         end
         local fixed=#values==0
         if fixed then values[1]=assert(tonumber(sight:GetMagnificationLevel())) end
-        ids[n]=sight:GetAddress().."/"..sight.SightModeKey:ToString().."["..table.concat(values,",").."]"
+        -- HHS-1 exposes two modes through the inventory action. Keep the
+        -- session stable while the animation changes the active mode.
+        local paired=#values==1 and sight:GetFullName():find("EOTECH_HHS-1_Hybrid_Sight",1,true)
+        local mode=sight.SightModeKey:ToString()
+        local index=fixed and 1 or sight.MagnificationIndex+1
+        if paired then
+            index=(values[1]>1 or (fixed and data.bIsScope)) and 2 or 1
+            mode,values="HHS-1",{1,4}
+        end
+        ids[n]=sight:GetAddress().."/"..mode.."["..table.concat(values,",").."]"
         levels[n]=values
         if same(current,sight) then
-            i,j,component=n,fixed and 1 or sight.MagnificationIndex+1,sight
+            i,j,component,hybrid=n,index,sight,paired
             assert(values[j],"invalid magnification index")
         end
     end
     if w:IsPointSightActive() then i,j=0,0 end
     assert(i and (i~=0 or point),"untracked sight")
-    return assert(cycle.build(levels,point),"unsupported levels"),i,j,component,table.concat(ids," ")
+    return assert(cycle.build(levels,point),"unsupported levels"),i,j,component,table.concat(ids," "),hybrid
+end
+
+local function toggleHybrid()
+    local ability=assert(obj(StaticFindObject(
+        "/Game/Blueprints/SimpleGameplayAbilitySystem/Abilities/SGA_ToggleMagnifier.SGA_ToggleMagnifier_C")))
+    local abilities=assert(obj(pc:K2_GetPawn():GetAbilityComponent()))
+    assert(abilities:TryStartAbilityByClass(ability),"magnifier unavailable")
 end
 
 -- Wait for each native operation to be observed before issuing another.
 local function advance(w,now)
     local p=pending
-    local list,i,j,s,id=snapshot(w,session.point)
+    local list,i,j,s,id,hybrid=snapshot(w,session.point)
     assert(id==session.id,"attachment changed")
     if p.wait then
         assert(now<p.deadline,"native transition timed out")
@@ -61,7 +77,12 @@ local function advance(w,now)
     p.left=p.left-1
     assert(p.left>=0,"unexpected native order")
     p.deadline,p.ready=now+1.5,now+0.18
-    if i==0 or p[1]==0 then
+    -- Keep point as the destination while waiting for the HHS-1 to fold.
+    -- On exit the normal level step restores 1x after leaving point.
+    if p[1]==0 and i~=0 and hybrid and j==1 then
+        p.wait,p.level=i,2
+        toggleHybrid()
+    elseif i==0 or p[1]==0 then
         p.wait=i==0 and p.last or 0
         ads:TriggerPointSight()
     elseif i~=p[1] then
@@ -69,7 +90,11 @@ local function advance(w,now)
         ads:ChangeSight()
     else
         p.wait,p.level=i,p[2]
-        s:SetMagnificationLevel(p[2]-1)
+        if hybrid then
+            toggleHybrid()
+        else
+            s:SetMagnificationLevel(p[2]-1)
+        end
     end
 end
 

@@ -1,4 +1,4 @@
--- EasySightCycle 0.1.4 | suptergit | Implementation by Codex
+-- EasySightCycle 0.1.6 | suptergit | Implementation by Codex
 local dir = assert(debug.getinfo(1,"S").source:match("^@(.*[/\\])"))
 local path = dir .. "../settings.ini"
 local settings, choices, options = {}, {}, {}

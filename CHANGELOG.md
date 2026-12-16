@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.1.6 — 2026-12-16
+
+Add the HHS-1 to the cycle while fully aimed. The zoom-out sequence is 4× → 1× → Point Shooting. The magnifier folds to 4× before Point Shooting and returns to 1× when cycling back. The project owner verified the transition in game.
+
+## 0.1.5 — 2026-12-16
+
+Add the HHS-1 magnifier to the ADS cycle and preserve manual Toggle Magnifier mappings. Tested with simulated objects only.
+
 ## 0.1.4 — 2026-12-15
 
 Remove debug logging and the Debug Logging and Keep Original Keybindings switches. Always preserve manual Cycle Sights and Point Shooting bindings, including keys shared with zoom. Older keep and debug values are ignored.

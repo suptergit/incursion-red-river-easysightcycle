@@ -16,3 +16,10 @@ Run ./test.sh from a clean checkout. The pure tests check every edge in both dir
 - Change all three switches. Close and reopen Gameplay, then restart. Compare each highlight with settings.ini. Exactly one choice should be selected per row.
 - Disable and re-enable EasySightCycle. Check that the two dependent choices survive and that the rows are disabled only while the mod is off.
 - Hover each label and its buttons. Move directly to a native setting and back. Check the title, description and dismissal. Repeat with GrenadeWheel enabled.
+
+## HHS-1
+
+- [ ] While fully aimed, cycle from 4× to 1× to Point Shooting and back. Check animation, camera and both endpoints.
+- [ ] Change modes in the Weapon Wheel, then resume cycling. Repeat with Point Shooting disabled and direction reversed.
+- [ ] Verify manual Toggle Magnifier and native controls outside ADS.
+- [x] In 0.1.6, the project owner verified the HHS-1 folds before Point Shooting and returns to 1× when cycling back.

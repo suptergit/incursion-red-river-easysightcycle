@@ -1,4 +1,4 @@
--- EasySightCycle 0.1.4 | suptergit | Implementation by Codex
+-- EasySightCycle 0.1.6 | suptergit | Implementation by Codex
 -- Minimal reflected-object doubles. This exercises the real frame callback.
 local function object(t)
     function t:IsValid() return true end
@@ -116,7 +116,7 @@ assert(not installed)
 local function manual(name)
     return {Key=mapping.Key,Action=object{GetFName=function() return {ToString=function() return name end} end}}
 end
-for _,name in ipairs({"IA_CycleSights","IA_PointSight"}) do
+for _,name in ipairs({"IA_CycleSights","IA_PointSight","IA_ToggleMagnifier"}) do
     ads.alpha=0
     frame()
     pc.PlayerInput.EnhancedActionMappings={mapping,manual(name)}
@@ -130,4 +130,59 @@ for _,name in ipairs({"IA_CycleSights","IA_PointSight"}) do
     frame()
     assert(installed)
 end
+ads.alpha=0
+frame()
+local hybrid=sight{1}
+local zoom,toggles=true,0
+function hybrid:GetFullName() return "BP_EOTECH_HHS-1_Hybrid_Sight_C_0.Sight" end
+function hybrid:GetSightData() return {MagnificationLevels={zoom and 4 or 1},bIsScope=zoom} end
+function hybrid.SightModeKey:ToString() return tostring(zoom) end
+function hybrid:SetMagnificationLevel() error("wrong zoom path") end
+local ability=object{}
+local find=StaticFindObject
+function StaticFindObject(path)
+    if path:match("SGA_ToggleMagnifier_C$") then return ability end
+    return find(path)
+end
+function pawn:GetAbilityComponent()
+    return object{TryStartAbilityByClass=function(_,cls)
+        assert(cls==ability)
+        toggles=toggles+1
+        return true
+    end}
+end
+w.LocSightComponents,w.idx,w.point={hybrid},1,false
+ads.alpha=1
+frame()
+frame(-1)
+frame()
+assert(toggles==1 and not w.point,"expected pending HHS switch")
+zoom=false
+frame()
+frame(-1)
+frame()
+assert(not w.point and toggles==2,"wait for 4x before entering point")
+zoom=true
+frame()
+assert(w.point and toggles==2)
+frame()
+frame(1)
+assert(not w.point and toggles==2,"leave point before restoring 1x")
+frame()
+frame()
+assert(toggles==3 and not w.point,"request 1x once")
+zoom=false
+frame()
+frame(1)
+assert(toggles==4)
+zoom=true
+frame()
+frame(1)
+assert(toggles==4 and not w.point)
+frame()
+zoom=false -- manual wheel switch
+frame(-1)
+assert(not w.point and toggles==5)
+for _=1,8 do frame() end
+assert(not installed and not w.point and toggles==5,"timeout must not enter point")
 print("Mock runtime tests passed")

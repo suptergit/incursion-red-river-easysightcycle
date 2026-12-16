@@ -4,7 +4,7 @@
 
 **Contributors** · [suptergit](https://github.com/suptergit) · [Codex](#contributors)
 
-**0.1.4 · UE4SS Lua · Experimental**
+**0.1.6 · UE4SS Lua · Experimental**
 
 Cycle through optics, magnification levels and point shooting using the existing zoom controls.
 
@@ -25,11 +25,11 @@ The same range in three views, shown in zoom-out order. Select an image to open 
 
 ## Test status
 
-Target environment from GrenadeWheel 1.11 is IRR 1.4.0.5 with UE4SS 4.0.0 on Windows or Linux via Proton. Lua tests pass against simulated objects only. The project owner tested 0.1.1 in game. Live verification of 0.1.4 and compatibility with other mods remain pending.
+Target environment from GrenadeWheel 1.11 is IRR 1.4.0.5 with UE4SS 4.0.0 on Windows or Linux via Proton. The project owner verified the HHS-1 Point Shooting transition in game with 0.1.6. Automated Lua tests cover the transition in both directions.
 
 ## Install on Windows or Linux
 
-1. Close the game. Choose one ZIP from [Releases](https://github.com/suptergit/incursion-red-river-easysightcycle/releases/latest). For a first install, use **-with-UE4SS.zip**. If UE4SS 4.0.0 and UEHelpers are already installed, use the smaller **mod-only ZIP** to preserve your loader settings.
+1. Close the game. Choose one ZIP from [GitHub Releases](https://github.com/suptergit/incursion-red-river-easysightcycle/releases/latest) or [Nexus Mods](https://www.nexusmods.com/incursionredriver/mods/493?tab=files). For a first install, use **-with-UE4SS.zip**. If UE4SS 4.0.0 and UEHelpers are already installed, use the smaller **mod-only ZIP** to preserve your loader settings.
 2. Extract the ZIP into the game directory containing Test_C. Check for `Test_C/Binaries/Win64/ue4ss/Mods/EasySightCycle/enabled.txt`. From source, copy the Test_C tree into the same location.
 3. Start with other input mods disabled. Open Settings → Gameplay → EasySightCycle. Follow [the checklist](TESTING.md).
 4. To uninstall, close the game and remove only the EasySightCycle directory. Back up settings.ini first if desired.
@@ -48,7 +48,7 @@ Changes apply immediately and are saved in settings.ini beside enabled.txt. The 
 
 * The adapter assumes the local component array follows the native order, indices are zero-based, positive input zooms in and ChangeSight advances one position. Returning to a previous sight may visibly pass through intermediate sights. The requested sequence itself never wraps.
 * The temporary context follows current Enhanced Input keys when entering ADS. Only simple keys and axes with optional Negate modifiers are intended. Complex triggers, shared bindings, menus without a cursor and remapping mid-ADS need live checks. A failed operation can lose the current input or leave an intermediate sight selected. Change aiming mode to retry.
-* Empty or invalid sight lists fall back to native input. An empty level array with a positive measured magnification is treated as fixed. There is no verified continuous-zoom detector. Disable the mod for continuous optics. Iron sights, red dots and holographic sights require a readable component. Magnifier mode changes are read on the next request. Automatic magnifier toggling is unavailable.
+* Empty or invalid sight lists fall back to native input. An empty level array with a positive measured magnification is treated as fixed. There is no verified continuous-zoom detector. Disable the mod for continuous optics. Iron sights, red dots and holographic sights require a readable component. The HHS-1 supports 4× ↔ 1× ↔ Point Shooting while fully aimed. The mod waits for 4× before entering Point Shooting and restores 1× on return. Disable Include Point Shooting to stop at 1×. Other magnifiers remain manual.
 * Manual changes are read before the next request. Avoid manual switches during a pending transition. If point shooting is excluded and entered manually, input falls back to native behavior.
 * GrenadeWheel also inserts settings and temporarily consumes wheel input at priority 100000. EasySightCycle uses 90000. [Likho’s Point and Shoot](https://www.nexusmods.com/incursionredriver/mods/268) may compete for point state. Neither combination is verified.
 

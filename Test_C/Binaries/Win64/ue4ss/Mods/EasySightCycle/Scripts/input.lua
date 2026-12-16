@@ -1,4 +1,4 @@
--- EasySightCycle 0.1.4 | suptergit | Implementation by Codex
+-- EasySightCycle 0.1.6 | suptergit | Implementation by Codex
 -- Temporary Enhanced Input context, following GrenadeWheel's capture pattern.
 return function(obj,cdo)
     local active
@@ -28,7 +28,7 @@ return function(obj,cdo)
             local map=maps[i]
             local a=obj(map.Action)
             local name=a and a:GetFName():ToString()
-            if name=="IA_CycleSights" or name=="IA_PointSight" then
+            if name=="IA_CycleSights" or name=="IA_PointSight" or name=="IA_ToggleMagnifier" then
                 reserved[map.Key.KeyName:ToString()]=true
             elseif name=="IA_SwitchMagnificationLevel" then
                 local key=map.Key.KeyName:ToString()
