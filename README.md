@@ -25,7 +25,7 @@ The same range in three views, shown in zoom-out order. Select an image to open 
 
 ## Test status
 
-Target environment from GrenadeWheel 1.11 is IRR 1.4.0.5 with UE4SS 4.0.0 on Windows or Linux via Proton. The project owner verified 0.2.0 behavior in game: the HHS-1 transitions, night vision goggles, kept magnification, manual Point Shooting and saved settings. Automated Lua tests cover the same cases with simulated objects. Magnifiers other than the HHS-1 and co-op have not been tested.
+The target environment is IRR 1.4.1.1 with UE4SS 4.0.0 on Windows or Linux via Proton. The project owner verified 0.2.0 behavior in game: the HHS-1 transitions, night vision goggles, kept magnification, manual Point Shooting and saved settings. Automated Lua tests cover the same cases with simulated objects. Magnifiers other than the HHS-1 and co-op have not been tested.
 
 ## Install on Windows or Linux
 
