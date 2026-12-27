@@ -1,4 +1,4 @@
--- EasySightCycle 0.1.6 | suptergit | Implementation by Codex
+-- EasySightCycle 0.2.0 | suptergit | Implementation by Codex
 local dir = assert(debug.getinfo(1,"S").source:match("^@(.*[/\\])"))
 local path = dir .. "../settings.ini"
 local settings, choices, options = {}, {}, {}
@@ -16,7 +16,7 @@ for i,key in ipairs(keys) do
 end
 local function read(name)
     local file = io.open(name,"r")
-    if not file then return end
+    if not file then return false end
     for line in file:lines() do
         local key,value = line:match("^(%w+)=(%w+)%s*$")
         for i,k in ipairs(keys) do
@@ -24,18 +24,23 @@ local function read(name)
         end
     end
     file:close()
+    return true
 end
 read(dir.."defaults.ini")
-read(path)
+if not read(path) then read(path..".tmp") end
 function settings.on(i) return choices[i]=="on" end
 local function saveChoices()
     local lines = {}
     for i,k in ipairs(keys) do lines[i] = k.."="..choices[i].."\n" end
-    local file, err = io.open(path,"w")
+    -- A crash while saving must leave one complete file behind.
+    local temporary = path..".tmp"
+    local file, err = io.open(temporary,"w")
     if not file then return nil,err end
     local written, writeError = file:write(table.concat(lines))
     local closed, closeError = file:close()
-    return written and closed, writeError or closeError
+    if not (written and closed) then return nil, writeError or closeError end
+    os.remove(path) -- Windows does not rename over an existing file.
+    return os.rename(temporary,path)
 end
 function settings.install(asObject, defaultObject)
     local UEHelpers = require("UEHelpers")

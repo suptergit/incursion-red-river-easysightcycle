@@ -17,6 +17,18 @@ Run ./test.sh from a clean checkout. The pure tests check every edge in both dir
 - Disable and re-enable EasySightCycle. Check that the two dependent choices survive and that the rows are disabled only while the mod is off.
 - Hover each label and its buttons. Move directly to a native setting and back. Check the title, description and dismissal. Repeat with GrenadeWheel enabled.
 
+## 0.2.0
+
+The project owner verified these in game with the preceding test build. The release only removes its log line.
+
+- [x] With a scope and a red dot, enter Point Shooting with its normal key and scroll in. The previous optic and magnification return.
+- [x] Leave a scope at 4× with the normal Cycle Sights key and scroll back in from the red dot. It stays at 4×.
+- [x] With night vision goggles down, cycle red dot ↔ Point Shooting and HHS-1 1× ↔ folded with Point Shooting. Raise the goggles and re-aim.
+- [x] HHS-1 at 1×: enter Point Shooting with its normal key. The magnifier folds and 1× returns. From 4× it stays 4×.
+- [x] Change a Gameplay switch, restart and confirm it persisted.
+- [ ] Toggle another magnifier by hand while aiming. The next scroll counts.
+- [ ] Cycle as a co-op host.
+
 ## HHS-1
 
 - [ ] While fully aimed, cycle from 4× to 1× to Point Shooting and back. Check animation, camera and both endpoints.

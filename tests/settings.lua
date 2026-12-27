@@ -1,4 +1,4 @@
--- EasySightCycle 0.1.6 | suptergit | Implementation by Codex
+-- EasySightCycle 0.2.0 | suptergit | Implementation by Codex
 -- Run against an isolated copy of the settings module and defaults.
 local dir=arg[1].."/Scripts/"
 local tick
@@ -135,4 +135,17 @@ check(a,3,0)
 local saved=assert(io.open(arg[1].."/settings.ini"))
 assert(saved:read("*a"):gsub("\r","")=="enabled=on\npoint=off\nreverse=on\n")
 saved:close()
+-- A crash between removing the old file and renaming leaves only the .tmp.
+local ini=arg[1].."/settings.ini"
+assert(not io.open(ini..".tmp"),"temporary file left behind")
+assert(os.rename(ini,ini..".tmp"))
+a,b=panel(),panel()
+cfg=loadSettings()
+assert(cfg.on(1) and not cfg.on(2) and cfg.on(3),"recover from .tmp")
+-- An interrupted write must not override the intact file.
+local whole=assert(io.open(ini,"w"))
+whole:write("enabled=on\npoint=on\nreverse=off\n")
+whole:close()
+cfg=loadSettings()
+assert(cfg.on(2) and not cfg.on(3),"main file wins")
 print("Settings persistence, selection and hover tests passed")

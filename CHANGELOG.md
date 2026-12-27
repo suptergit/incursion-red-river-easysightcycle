@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.2.0 — 2026-12-27
+
+Verified in game by the project owner, except the co-op change.
+
+- Cycle under night vision goggles. The game blocks scopes while they are down, so the sequence contains the usable optics and Point Shooting. The HHS-1 switches between 1× and folded with Point Shooting.
+- Fold the HHS-1 and enter Point Shooting in one motion. It also folds when Point Shooting is entered from 1× with the game's own key, and returns to 1× afterwards.
+- Leaving manually entered Point Shooting returns to the optic and magnification used before it. Previously cycling could stop until aim was released.
+- Keep the magnification of an optic when zooming in to it from another optic.
+- Keep the first scroll after a manual sight mode change.
+- Save settings through a temporary file so a crash cannot reset them.
+- Select the local player controller on a co-op host. Not tested in co-op.
+
 ## 0.1.6 — 2026-12-16
 
 Add the HHS-1 to the cycle while fully aimed. The zoom-out sequence is 4× → 1× → Point Shooting. The magnifier folds to 4× before Point Shooting and returns to 1× when cycling back. The project owner verified the transition in game.

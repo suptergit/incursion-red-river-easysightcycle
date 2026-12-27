@@ -1,5 +1,6 @@
 /dist/
 settings.ini
+settings.ini.tmp
 *.log
 *.bak
 .DS_Store
