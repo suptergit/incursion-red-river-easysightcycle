@@ -29,6 +29,14 @@ The project owner verified these in game with the preceding test build. The rele
 - [ ] Toggle another magnifier by hand while aiming. The next scroll counts.
 - [ ] Cycle as a co-op host.
 
+## 0.2.1
+
+The project owner verified these in game.
+
+- [x] With a blocked scope and two usable optics, such as a red dot and a canted sight, lower the goggles, aim and scroll out. The first scroll changes the optic.
+- [x] Cycle to Point Shooting and back under night vision goggles.
+- [x] Raise the goggles and cycle through all optics as before.
+
 ## HHS-1
 
 - [ ] While fully aimed, cycle from 4× to 1× to Point Shooting and back. Check animation, camera and both endpoints.

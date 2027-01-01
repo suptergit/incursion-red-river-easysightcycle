@@ -1,4 +1,4 @@
--- EasySightCycle 0.2.0 | suptergit | Implementation by Codex
+-- EasySightCycle 0.2.1 | suptergit | Implementation by Codex
 local dir=assert(debug.getinfo(1,"S").source:match("^@(.*[/\\])"))
 local obj,cdo=dofile(dir.."helpers.lua")
 local cfg=dofile(dir.."gameplay_settings.lua")
@@ -133,10 +133,18 @@ local function advance(w,now)
         p.wait=sightIs(i==0 and behindPoint(w,s) or 0)
         ads:TriggerPointSight()
     elseif i~=n then
-        local k=i
-        repeat k=k%#s.sights+1 until k==i or not (s.dark and s.scope[k])
+        -- The game counts from its stored index. Under night vision that can
+        -- be a blocked scope, and the first change then only catches up with
+        -- the optic already shown.
+        local k=w.LocSightIndex+1
+        local function change()
+            local from=k
+            repeat k=k%#s.sights+1 until k==from or not (s.dark and s.scope[k])
+            ads:ChangeSight()
+        end
+        change()
+        if k==i then change() end
         p.wait=sightIs(k)
-        ads:ChangeSight()
     else
         p.wait=levelIs(n,p[2])
         if s.pair[n] then

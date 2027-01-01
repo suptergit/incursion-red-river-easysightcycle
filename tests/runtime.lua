@@ -1,4 +1,4 @@
--- EasySightCycle 0.2.0 | suptergit | Implementation by Codex
+-- EasySightCycle 0.2.1 | suptergit | Implementation by Codex
 -- Minimal reflected-object doubles. This exercises the real frame callback.
 local function object(t)
     function t:IsValid() return true end
@@ -268,6 +268,20 @@ for idx=1,2 do
         scroll(1)
         assert(not w.point and effective()==2,"blocked scope is not a target")
     end
+end
+-- With two usable optics, the first change must not stall on the hidden index.
+for _,first in ipairs({"scope","HHS-1"}) do
+    zoom=true
+    dark({first=="scope" and lens{1,4} or hybrid,sight{1},sight{1}},1)
+    assert(effective()==2)
+    scroll(-1)
+    assert(effective()==3 and not w.point,"first change from a blocked "..first)
+    scroll(-1)
+    assert(w.point)
+    scroll(1)
+    assert(effective()==3 and not w.point)
+    scroll(1)
+    assert(effective()==2 and not w.point)
 end
 dark({lens{1,4}},1)
 scroll(1)

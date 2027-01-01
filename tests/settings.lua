@@ -1,4 +1,4 @@
--- EasySightCycle 0.2.0 | suptergit | Implementation by Codex
+-- EasySightCycle 0.2.1 | suptergit | Implementation by Codex
 -- Run against an isolated copy of the settings module and defaults.
 local dir=arg[1].."/Scripts/"
 local tick

@@ -1,4 +1,4 @@
--- EasySightCycle 0.2.0 | suptergit | Implementation by Codex
+-- EasySightCycle 0.2.1 | suptergit | Implementation by Codex
 -- Temporary Enhanced Input context, following GrenadeWheel's capture pattern.
 return function(obj,cdo)
     local active

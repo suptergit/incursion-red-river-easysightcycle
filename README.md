@@ -4,7 +4,7 @@
 
 **Contributors** · [suptergit](https://github.com/suptergit) · [Codex](#contributors)
 
-**0.2.0 · UE4SS Lua · Experimental**
+**0.2.1 · UE4SS Lua · Experimental**
 
 Cycle through optics, magnification levels and point shooting using the existing zoom controls.
 
@@ -25,7 +25,7 @@ The same range in three views, shown in zoom-out order. Select an image to open 
 
 ## Test status
 
-The target environment is IRR 1.4.1.1 with UE4SS 4.0.0 on Windows or Linux via Proton. The project owner verified 0.2.0 behavior in game: the HHS-1 transitions, night vision goggles, kept magnification, manual Point Shooting and saved settings. Automated Lua tests cover the same cases with simulated objects. Magnifiers other than the HHS-1 and co-op have not been tested.
+The target environment is IRR 1.4.1.1 with UE4SS 4.0.0 on Windows or Linux via Proton. The project owner verified 0.2.1 behavior in game: the HHS-1 transitions, night vision goggles with several optics, kept magnification, manual Point Shooting and saved settings. Automated Lua tests cover the same cases with simulated objects. Magnifiers other than the HHS-1 and co-op have not been tested.
 
 ## Install on Windows or Linux
 

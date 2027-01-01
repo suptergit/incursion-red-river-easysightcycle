@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.1 — 2027-01-01
+
+- Fix the first optic change under night vision goggles with two or more usable optics, such as a red dot and a canted sight beside a scope. Previously cycling could stop until aim was released. Verified in game by the project owner.
+
 ## 0.2.0 — 2026-12-27
 
 Verified in game by the project owner, except the co-op change.
